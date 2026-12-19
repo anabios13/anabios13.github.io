@@ -94,7 +94,7 @@ h2 { font-size: clamp(24px,2.1vw,30px); line-height: 1.18; letter-spacing: -.045
 .pixelBtnPrimary .arrow { grid-area: arrow; width: 20px; justify-self: end }
 .pixelBtnPrimary::after { content: attr(data-build); grid-area: size; text-transform: none; white-space: nowrap; font: 600 12px/1.25 Inter,system-ui,sans-serif; color: #30361d }
 .installInfo { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin: 21px 4px 0 }
-#mac-note { flex: none; font-size: 13px; font-weight: 500; color: #484637 }
+#language-note { text-wrap: balance; font-size: 13px; font-weight: 500; color: #484637 }
 .notes { width: fit-content; max-width: 100%; font-size: 14px }
 summary { display: inline-flex; align-items: center; cursor: pointer; font-weight: 650; color: #424434; gap: 10px; list-style: none }
 summary::-webkit-details-marker { display:none }
@@ -205,7 +205,7 @@ button:active, .pixelBtn:active { transform: translateY(2px); box-shadow: none }
   .strip a { flex-basis: 89% }
   .strip span { font-size: 14px }
   .installInfo { flex-direction: column; align-items: flex-start; margin-top: 17px }
-  #mac-note { font-size: 12px }
+  #language-note { font-size: 12px }
   .notes { font-size: 13px }
   .rule { margin: 0 }
   #support { align-items: flex-start; flex-direction: column; padding: 18px 20px 24px; gap: 13px }
