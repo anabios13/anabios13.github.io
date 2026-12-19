@@ -2,16 +2,11 @@
   'use strict';
   const $ = sel => document.querySelector(sel);
   const language = $('.langBtn');
-  const player = $('#player');
-  const movie = $('.heroVideo');
   const gallery = $('#viewer');
   const strip = $('.strip');
   const slides = [...strip.querySelectorAll('a')];
   const privacy = $('#privacy');
-  const sky = $('.backdrop');
-  const motion = $('#motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let animate = !reduce.matches && !navigator.connection?.saveData;
   let lang, current = 0;
 
   // Preserve the language preference and incoming campaign URLs.
@@ -46,67 +41,23 @@
       else item.el.setAttribute(item.attr, item[lang]);
     }
     try { localStorage.setItem('lang', lang); } catch {}
-    updateMotionLabel();
   }
   language.addEventListener('click', () => setLanguage(lang === 'en' ? 'ru' : 'en'));
 
-  function updateMotionLabel() {
-    const paused = sky.paused;
-    motion.classList.toggle('paused',paused);
-    motion.setAttribute('aria-label',lang === 'ru'
-      ? (paused ? 'Включить анимацию фона' : 'Остановить анимацию фона')
-      : (paused ? 'Play background animation' : 'Pause background animation'));
-  }
-  function background() {
-    if (!animate || document.hidden || $('dialog[open]')) return sky.pause();
-    if (!sky.hasAttribute('src')) sky.src = sky.dataset.src;
-    sky.muted = true;
-    sky.play().catch(updateMotionLabel);
-  }
-  sky.addEventListener('play', updateMotionLabel);
-  sky.addEventListener('pause', updateMotionLabel);
-  sky.addEventListener('error', () => { motion.hidden = true; sky.hidden = true; });
-  motion.addEventListener('click', () => { animate = sky.paused; background(); });
-  reduce.addEventListener('change', () => { animate = !reduce.matches; background(); });
-  document.addEventListener('visibilitychange', background);
-  window.addEventListener('pageshow', background);
-
-  function open(dialog) {
-    sky.pause();
-    dialog.showModal();
-  }
-  function dismiss(dialog) {
-    if (dialog === player) movie.pause();
-    dialog.close();
-  }
-  player.addEventListener('cancel', () => movie.pause());
-  for (const dialog of [gallery,privacy,player]) {
-    dialog.querySelector('.close').addEventListener('click', () => dismiss(dialog));
+  for (const dialog of [gallery,privacy]) {
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dismiss(dialog);
-    });
-    dialog.addEventListener('close', () => {
-      if (dialog === player) movie.pause();
-      background();
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     });
   }
-  $('.footerPrivacy').addEventListener('click', () => open(privacy));
+  $('.footerPrivacy').addEventListener('click', () => privacy.showModal());
 
   function plainClick(event) {
     return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
   }
-  $('#play').addEventListener('click', event => {
-    if (!plainClick(event) || !player.showModal) return;
-    event.preventDefault();
-    open(player);
-    if (!movie.hasAttribute('src')) movie.src = event.currentTarget.href;
-    if (movie.ended) movie.currentTime = 0;
-    for (const t of movie.textTracks) t.mode = lang === 'ru' && t.language === 'ru' ? 'showing' : 'disabled';
-    movie.play().catch(() => { /* Keep native controls available. */ });
-  });
 
   function showSlide(index) {
     current = (index + slides.length) % slides.length;
@@ -120,7 +71,7 @@
     if (!plainClick(event) || !gallery.showModal) return;
     event.preventDefault();
     showSlide(i);
-    open(gallery);
+    gallery.showModal();
   }));
   function move(delta) {
     const stride = slides[1].offsetLeft - slides[0].offsetLeft;
@@ -140,6 +91,4 @@
     if (event.key === 'ArrowRight') showSlide(current+1);
   });
   setLanguage(initialLanguage());
-  motion.hidden = false;
-  background();
 })();

@@ -25,7 +25,7 @@ a { text-underline-offset: .2em }
 :focus-visible { outline: 3px solid #0967bd; outline-offset: 4px }
 .panorama :focus-visible { outline-color: #b7fcff }
 [hidden] { display: none !important }
-svg, img, video { display: block }
+svg, img { display: block }
 svg:not([fill]) { fill: currentColor }
 ::selection { color: #141d25; background: #ffcc70 }
 .page {
@@ -56,10 +56,9 @@ svg:not([fill]) { fill: currentColor }
 .langBtn svg { width: 17px; height: 17px }
 .hero { border: var(--stroke); border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: 0 5px 0 var(--ink),0 16px 30px #30220318 }
 .panorama { isolation: isolate; position: relative; background: #041423; color: #fff0cd; display: flex; align-items: center; min-height: clamp(418px,42.4vw,535px) }
-.heroArt, .heroArt::after, .backdrop { position: absolute; inset: 0; width: 100%; height: 100% }
+.heroArt, .heroArt::after { position: absolute; inset: 0; width: 100%; height: 100% }
 .heroArt { z-index: -1; overflow: hidden; background: url('./sunset-028.jpg') right top/cover no-repeat }
 .heroArt::after { content: ''; background: linear-gradient(90deg, #04111ff2, #041321c4 29%, #04132170 45%, transparent 68%) }
-.backdrop { object-fit: cover; object-position: right top }
 .intro { margin-left: 5.4%; padding: 46px 0 53px; width: 56%; text-shadow: 0 2px 5px #06131fbb }
 .eyebrow { gap: 16px; color: #ffc465; font: 22px/1.2 var(--pixel); letter-spacing: .035em; text-transform: uppercase }
 .eyebrow svg { width: 55px; flex-shrink: 0 }
@@ -74,10 +73,7 @@ svg:not([fill]) { fill: currentColor }
 }
 .trailerBtn { margin-top: 30px; background: var(--gold); border-color: #100f10; box-shadow: 0 4px #100f10 }
 .trailerBtn svg { width: 16px; height: 18px }
-.trailerBtn small { font: 700 14px/1.35 Inter,system-ui,sans-serif; padding-left: 13px; border-left: 2px solid #513a1855; font-variant-numeric: tabular-nums }
-.motion { position: absolute; right: 18px; bottom: 17px; display: grid; place-items: center; border: 1px solid #fff4; background: #091520ac; color: #fff; width: 40px; height: 40px; border-radius: 8px }
-.motion svg { width: 14px }
-.motion:not(.paused) .start, .motion.paused .stop { display: none }
+.trailerBtn small { font: 700 14px/1.35 Inter,system-ui,sans-serif; padding-left: 13px; border-left: 2px solid #513a1855; text-transform: none; white-space: nowrap }
 .ctaBlock { border-top: var(--stroke); padding: 25px 3.2% 29px; justify-content: space-between; gap: 16px }
 .ctaLabel { gap: 14px; flex-wrap: wrap }
 h2 { font-size: clamp(24px,2.1vw,30px); line-height: 1.18; letter-spacing: -.045em; font-weight: 850 }
@@ -126,8 +122,7 @@ dialog::backdrop { background: #030e1cee }
 .close { top: -54px; right: 0; position: absolute }
 .close::before, .close::after { content: ''; background: currentColor; width: 19px; height: 3px; transform: rotate(45deg); position: absolute }
 .close::after { transform: rotate(-45deg) }
-.heroVideo, #viewer img { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px; background: #06121c }
-#viewer img { border-radius: 10px 10px 0 0 }
+#viewer img { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px 10px 0 0; background: #06121c }
 .viewControls { justify-content: space-between; padding: 12px 15px 15px; gap: 12px; font-size: 15px; font-weight: 650; text-align: center }
 #privacy { width: min(530px,90vw); padding: 28px; line-height: 1.6 }
 #privacy p { margin-top: 12px }
@@ -136,7 +131,6 @@ dialog::backdrop { background: #030e1cee }
   .langBtn:hover, .pixelBtn:hover, .step:hover, .close:hover { transform: translateY(-1px); box-shadow: 0 5px var(--ink); background: #fffef4 }
   .trailerBtn:hover { background: #ffce7e }
   .pixelBtnPrimary:hover { background: #bdcf69 }
-  .motion:hover { background: #000c }
   .strip a:hover img { transform: translateY(-3px) }
 }
 button:active, .pixelBtn:active { transform: translateY(2px); box-shadow: none }
@@ -187,10 +181,9 @@ button:active, .pixelBtn:active { transform: translateY(2px); box-shadow: none }
   .h1, :lang(ru) .h1 { font-size: min(12.1vw,76px); margin: 12px 0 10px; text-shadow: 0 3px #040817 }
   :lang(ru) .h1 { font-size: min(10.8vw,70px) }
   .sub { max-width: 24em; font-size: 16px; text-wrap: pretty; line-height: 1.44 }
-  .trailerBtn { font-size: 19px; padding: 13px 15px; border-width: 2px; gap: 11px }
-  .trailerBtn small { font-size: 12px; padding-left: 11px }
+  .trailerBtn { font-size: min(4.8vw,19px); padding: 13px min(3vw,15px); border-width: 2px; gap: min(2.3vw,11px) }
+  .trailerBtn small { font-size: 12px; padding-left: min(2.3vw,11px) }
   .trailerBtn svg { width: 13px; height: 15px }
-  .motion { right: 12px; top: 12px; width: 34px; height: 34px }
   .ctaBlock { padding: 20px 5% 23px }
   .ctaLabel { gap: 10px }
   .availability { font-size: 12px; letter-spacing: -.015em }
@@ -231,7 +224,6 @@ button:active, .pixelBtn:active { transform: translateY(2px); box-shadow: none }
   .pixelBtnPrimary::after { font-size: 9px }
   .ctaBlock { padding-inline: 3% }
   .ctaRow { gap: 8px }
-  .trailerBtn { font-size: 17px; padding-inline: 11px }
   .sub { font-size: 15px }
 }
 @media(max-height:500px) and (orientation:landscape) {
